@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>โรงช่างวิทยาศาสตร์ • ครั้งที่ 1 — ค้อน ตะปู พลังวิทยาศาสตร์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F1E3;
+  --paper-2:#FCF8EE;
+  --ink:#241D14;
+  --ink-soft:#5A4B38;
+  --wood:#C2772E;
+  --wood-2:#8A4B1A;
+  --wood-3:#5E3411;
+  --teal:#0F6E74;
+  --teal-2:#0B4F54;
+  --teal-tint:#E2F0EF;
+  --red:#C53A2B;
+  --red-tint:#FBE6E2;
+  --steel:#6B7A82;
+  --steel-d:#46535A;
+  --green:#3F8F4E;
+  --green-tint:#E5F2E5;
+  --gold:#E0A93C;
+  --line:rgba(94,52,17,.10);
+  --line-strong:rgba(94,52,17,.18);
+  --shadow:6px 6px 0 var(--wood-3);
+  --shadow-sm:3px 3px 0 var(--wood-3);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Sarabun',system-ui,sans-serif;
+  color:var(--ink);
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px),
+    linear-gradient(var(--line-strong) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line-strong) 1px,transparent 1px);
+  background-size:22px 22px,22px 22px,110px 110px,110px 110px;
+  line-height:1.6;
+}
+h1,h2,h3,h4,.disp{font-family:'Kanit',sans-serif;line-height:1.2;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+/* ---------- header ---------- */
+header.top{
+  position:sticky;top:0;z-index:50;
+  background:var(--wood-3);
+  border-bottom:4px solid var(--ink);
+  box-shadow:0 4px 0 rgba(0,0,0,.18);
+}
+.brand{display:flex;align-items:center;gap:14px;padding:14px 0}
+.brand .logo{
+  width:50px;height:50px;flex:0 0 50px;border-radius:12px;
+  background:var(--gold);border:3px solid var(--ink);
+  display:grid;place-items:center;box-shadow:2px 2px 0 rgba(0,0,0,.3);transform:rotate(-4deg)}
+.brand .logo svg{width:30px;height:30px}
+.brand .t1{font-family:'Kanit';font-weight:800;color:#fff;font-size:1.18rem;letter-spacing:.3px}
+.brand .t2{color:var(--gold);font-weight:600;font-size:.82rem;font-family:'Kanit'}
+.brand .meta{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.brand .chip{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.35);
+  border-radius:30px;padding:4px 12px;font-size:.76rem;font-weight:600;font-family:'Kanit'}
+
+/* ---------- station nav ---------- */
+nav.stations{background:var(--paper-2);border-bottom:3px solid var(--ink);position:sticky;top:78px;z-index:40}
+.stations .row{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:thin}
+.st-btn{
+  flex:0 0 auto;display:flex;align-items:center;gap:9px;cursor:pointer;
+  background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:8px 13px;
+  font-family:'Kanit';font-weight:600;font-size:.88rem;color:var(--ink);
+  box-shadow:var(--shadow-sm);transition:transform .12s,background .12s}
+.st-btn .num{width:24px;height:24px;border-radius:7px;background:var(--paper);border:2px solid var(--ink);
+  display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.st-btn:hover{transform:translate(-1px,-1px)}
+.st-btn.active{background:var(--wood);color:#fff}
+.st-btn.active .num{background:var(--gold);color:var(--ink)}
+
+/* ---------- panels ---------- */
+main{padding:26px 0 80px}
+.panel{display:none;animation:rise .42s cubic-bezier(.2,.7,.3,1) both}
+.panel.show{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.stagger>*{animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
+.stagger>*:nth-child(1){animation-delay:.04s}
+.stagger>*:nth-child(2){animation-delay:.12s}
+.stagger>*:nth-child(3){animation-delay:.2s}
+.stagger>*:nth-child(4){animation-delay:.28s}
+.stagger>*:nth-child(5){animation-delay:.36s}
+
+/* ---------- generic blocks ---------- */
+.kicker{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--gold);
+  font-family:'Kanit';font-weight:700;font-size:.78rem;letter-spacing:1px;
+  padding:5px 14px;border-radius:30px;text-transform:uppercase}
+.card{background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:var(--shadow);
+  padding:22px;margin:18px 0}
+.card.flush{padding:0;overflow:hidden}
+.grid{display:grid;gap:18px}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g2.sim{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
+.lead{font-size:1.06rem;color:var(--ink-soft)}
+
+/* principle / blueprint note */
+.note{border:2.5px dashed var(--teal);background:var(--teal-tint);border-radius:14px;padding:16px 18px}
+.note .hd{display:flex;align-items:center;gap:10px;font-family:'Kanit';font-weight:700;color:var(--teal-2);margin-bottom:6px;font-size:1.02rem}
+.note .ic{width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:var(--teal);display:grid;place-items:center}
+.note .ic svg{width:18px;height:18px}
+.note b{color:var(--teal-2)}
+
+.hands{border:2.5px solid var(--wood-2);background:#FBEFD9;border-radius:14px;padding:16px 18px}
+.hands .hd{display:flex;align-items:center;gap:10px;font-family:'Kanit';font-weight:700;color:var(--wood-3);margin-bottom:6px;font-size:1.02rem}
+.hands .ic{width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:var(--wood);display:grid;place-items:center}
+.hands .ic svg{width:18px;height:18px}
+.hands ol{margin:6px 0 0;padding-left:20px}
+.hands li{margin:3px 0}
+
+/* activity title bar */
+.actbar{display:flex;align-items:center;gap:14px;margin-bottom:4px}
+.actbar .badge{width:54px;height:54px;flex:0 0 54px;border-radius:14px;background:var(--wood);
+  border:3px solid var(--ink);color:#fff;font-family:'Kanit';font-weight:800;font-size:1.5rem;
+  display:grid;place-items:center;box-shadow:var(--shadow-sm)}
+.actbar h2{font-size:1.5rem}
+.actbar .sub{color:var(--teal-2);font-family:'Kanit';font-weight:600;font-size:.92rem}
+.qbox{background:var(--gold);border:3px solid var(--ink);border-radius:14px;padding:12px 16px;font-family:'Kanit';
+  font-weight:600;box-shadow:var(--shadow-sm);display:flex;gap:10px;align-items:flex-start}
+.qbox .qm{font-family:'Kanit';font-weight:800;font-size:1.3rem;color:var(--wood-3)}
+
+/* sim canvas */
+.stage{background:linear-gradient(180deg,#F2EAD7,#EADFC3);border:2.5px solid var(--ink);border-radius:14px;
+  padding:8px;display:block}
+.stage svg{display:block;width:100%;height:auto}
+
+/* controls */
+.ctrl{display:flex;flex-direction:column;gap:14px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1 1 auto;cursor:pointer;font-family:'Kanit';font-weight:600;font-size:.9rem;
+  background:#fff;border:2.5px solid var(--ink);border-radius:11px;padding:10px 8px;color:var(--ink);
+  box-shadow:var(--shadow-sm);transition:transform .1s}
+.seg button:hover{transform:translate(-1px,-1px)}
+.seg button.on{background:var(--teal);color:#fff}
+.btn{cursor:pointer;font-family:'Kanit';font-weight:700;font-size:1rem;border:3px solid var(--ink);border-radius:12px;
+  padding:13px 18px;box-shadow:var(--shadow-sm);transition:transform .1s,box-shadow .1s;display:inline-flex;align-items:center;gap:9px;justify-content:center}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--wood-3)}
+.btn.red{background:var(--red);color:#fff}
+.btn.wood{background:var(--wood);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:var(--shadow-sm)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:14px;border-radius:20px;
+  background:#E6D7BC;border:2px solid var(--ink);outline:none;margin:6px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:8px;
+  background:var(--red);border:2.5px solid var(--ink);cursor:pointer;box-shadow:1px 1px 0 var(--wood-3)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:8px;background:var(--red);
+  border:2.5px solid var(--ink);cursor:pointer}
+.readout{background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;font-family:'Kanit';display:flex;
+  align-items:baseline;justify-content:space-between;gap:8px}
+.readout .big{font-size:1.7rem;font-weight:800;color:var(--gold)}
+.label-row{display:flex;justify-content:space-between;font-family:'Kanit';font-weight:600;font-size:.86rem;color:var(--ink-soft)}
+
+/* meters */
+.meter{height:26px;border:2.5px solid var(--ink);border-radius:30px;background:#EFE6D2;overflow:hidden}
+.meter > i{display:block;height:100%;width:10%;border-radius:30px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.meter.force > i{background:linear-gradient(90deg,#E9C46A,var(--red))}
+.meter.ease > i{background:linear-gradient(90deg,var(--red),var(--green))}
+
+/* data table */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-family:'Kanit';overflow:hidden;border:2.5px solid var(--ink);border-radius:12px}
+.tbl th,.tbl td{padding:9px 8px;text-align:center;border-bottom:2px solid var(--line-strong);border-right:2px solid var(--line-strong)}
+.tbl th{background:var(--teal);color:#fff;font-weight:700;font-size:.9rem}
+.tbl td:last-child,.tbl th:last-child{border-right:none}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td.h{background:var(--paper-2);font-weight:700;color:var(--wood-3)}
+.tbl td.avg{background:var(--gold);font-weight:800;color:var(--wood-3)}
+.tbl input{width:62px;text-align:center;font-family:'Kanit';font-weight:600;font-size:1rem;
+  border:2px solid var(--ink);border-radius:8px;padding:6px 2px;background:#fff;color:var(--ink)}
+.tbl input:focus{outline:none;border-color:var(--red);background:#FFF7F4}
+
+/* quiz */
+.quiz{display:flex;flex-direction:column;gap:8px}
+.opt{cursor:pointer;text-align:left;font-family:'Sarabun';font-weight:600;font-size:1rem;
+  background:#fff;border:2.5px solid var(--ink);border-radius:11px;padding:11px 15px;box-shadow:var(--shadow-sm);
+  transition:transform .1s;display:flex;align-items:center;gap:10px}
+.opt:hover{transform:translate(-1px,-1px)}
+.opt .k{width:26px;height:26px;flex:0 0 26px;border-radius:7px;background:var(--paper);border:2px solid var(--ink);
+  display:grid;place-items:center;font-family:'Kanit';font-weight:700;font-size:.85rem}
+.opt.correct{background:var(--green-tint);border-color:var(--green)}
+.opt.correct .k{background:var(--green);color:#fff;border-color:var(--green)}
+.opt.wrong{background:var(--red-tint);border-color:var(--red)}
+.opt.wrong .k{background:var(--red);color:#fff;border-color:var(--red)}
+.feedback{margin-top:8px;font-family:'Kanit';font-weight:600;display:none}
+.feedback.show{display:block}
+
+/* roadmap cards */
+.road{display:grid;gap:14px}
+@media(min-width:680px){.road{grid-template-columns:1fr 1fr}}
+.road .item{display:flex;gap:13px;align-items:flex-start;background:#fff;border:2.5px solid var(--ink);
+  border-radius:14px;padding:14px;box-shadow:var(--shadow-sm);cursor:pointer;transition:transform .12s}
+.road .item:hover{transform:translate(-2px,-2px)}
+.road .n{width:42px;height:42px;flex:0 0 42px;border-radius:11px;background:var(--teal);color:#fff;
+  font-family:'Kanit';font-weight:800;font-size:1.2rem;display:grid;place-items:center;border:2.5px solid var(--ink)}
+.road .item h4{font-size:1.04rem;margin-bottom:2px}
+.road .item p{margin:0;font-size:.88rem;color:var(--ink-soft)}
+.road .item .tag{font-family:'Kanit';font-weight:700;font-size:.74rem;color:var(--teal-2);display:block;margin-top:4px}
+
+/* safety list */
+.safe{display:grid;gap:10px}
+@media(min-width:640px){.safe{grid-template-columns:1fr 1fr}}
+.safe .s{display:flex;gap:11px;align-items:flex-start;background:var(--red-tint);border:2.5px solid var(--red);
+  border-radius:12px;padding:12px 14px}
+.safe .s .ico{width:30px;height:30px;flex:0 0 30px;border-radius:8px;background:var(--red);display:grid;place-items:center}
+.safe .s .ico svg{width:18px;height:18px}
+.safe .s b{font-family:'Kanit'}
+.mats{columns:2;column-gap:24px}
+@media(max-width:560px){.mats{columns:1}}
+.mats li{break-inside:avoid;margin:4px 0}
+
+/* nav buttons */
+.flow{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.tip{font-size:.85rem;color:var(--ink-soft);font-style:italic}
+.divider{height:3px;background:repeating-linear-gradient(90deg,var(--ink) 0 14px,transparent 14px 24px);
+  border:none;margin:22px 0;opacity:.25}
+footer{border-top:3px solid var(--ink);background:var(--wood-3);color:#fff;padding:16px 0;font-size:.84rem;font-family:'Kanit'}
+.hl{background:linear-gradient(transparent 60%,var(--gold) 60%);padding:0 2px;font-weight:600}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap brand">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M3 16l5-5 3 3-5 5a2 2 0 1 1-3-3z" fill="#5E3411"/><path d="M11 8l5-5 5 5-3 3-2-2-3 3-2-2z" fill="#241D14"/></svg>
+    </div>
+    <div>
+      <div class="t1">โรงช่างวิทยาศาสตร์</div>
+      <div class="t2">ครั้งที่ 1 — ค้อน • ตะปู • พลังวิทยาศาสตร์</div>
+    </div>
+    <div class="meta">
+      <span class="chip">ชั้น ป.5</span>
+      <span class="chip">2 ชั่วโมง</span>
+      <span class="chip">4 สถานี</span>
+    </div>
+  </div>
+</header>
+
+<nav class="stations">
+  <div class="wrap">
+    <div class="row" id="stationRow">
+      <button class="st-btn active" data-go="0"><span class="num">⌂</span>เริ่มต้น</button>
+      <button class="st-btn" data-go="1"><span class="num">!</span>ความปลอดภัย</button>
+      <button class="st-btn" data-go="2"><span class="num">1</span>พลังงานจลน์</button>
+      <button class="st-btn" data-go="3"><span class="num">2</span>คาน (จับค้อน)</button>
+      <button class="st-btn" data-go="4"><span class="num">3</span>ความดัน</button>
+      <button class="st-btn" data-go="5"><span class="num">4</span>ถอนตะปู</button>
+      <button class="st-btn" data-go="6"><span class="num">★</span>สรุป</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ PANEL 0: COVER ============ -->
+<section class="panel show" data-panel="0">
+  <div class="stagger">
+    <span class="kicker">วิทยาศาสตร์ลงมือทำ</span>
+    <div class="card" style="background:linear-gradient(135deg,#fff, #FBF1DD)">
+      <h1 style="font-size:2.1rem;margin-bottom:8px">ตอก งัด เลื่อย แล้วถามว่า… <span style="color:var(--wood)">“ทำไม?”</span></h1>
+      <p class="lead">วันนี้เราจะเป็นทั้ง <b>ช่าง</b> และ <b>นักวิทยาศาสตร์</b> ไปพร้อมกัน เครื่องมือธรรมดาอย่างค้อนกับตะปู ซ่อนหลักวิทยาศาสตร์ไว้เต็มไปหมด เราจะทดลองจริง วัดผลจริง จดบันทึก แล้วค้นหาคำตอบด้วยตัวเอง ผ่าน 4 สถานีกิจกรรม</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:6px;color:var(--teal-2)">แผนการเดินทางวันนี้ (กดเพื่อไปสถานี)</h3>
+      <p class="tip" style="margin-top:0">ชั่วโมงแรก: สถานี 1–2 &nbsp;•&nbsp; ชั่วโมงที่สอง: สถานี 3–4 แล้วสรุปท้ายคาบ</p>
+      <div class="road">
+        <div class="item" data-go="2"><div class="n">1</div><div><h4>ยิ่งสูง ยิ่งลึก?</h4><p>ยกค้อนสูงต่างกัน ตะปูจมลึกไม่เท่ากัน</p><span class="tag">▸ พลังงานจลน์</span></div></div>
+        <div class="item" data-go="3"><div class="n">2</div><div><h4>จับตรงไหนสบายแรง?</h4><p>จับปลายด้ามทำไมตอกแรงกว่า</p><span class="tag">▸ คาน</span></div></div>
+        <div class="item" data-go="4"><div class="n">3</div><div><h4>แหลม vs ทื่อ</h4><p>ทำไมปลายตะปูต้องแหลม</p><span class="tag">▸ ความดัน</span></div></div>
+        <div class="item" data-go="5"><div class="n">4</div><div><h4>ถอนตะปูสบายมือ</h4><p>มือเปล่าถอนยาก หงอนค้อนถอนง่าย</p><span class="tag">▸ ได้เปรียบเชิงกล</span></div></div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c1 1 1 2 1 3h6c0-1 0-2 1-3a7 7 0 0 0-4-12z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>เป้าหมายของวันนี้</div>
+      เด็ก ๆ จะได้ฝึก <b>ตั้งคำถาม → ทำนาย → ทดลอง → วัดและจดบันทึก → สรุป</b> ซึ่งคือหัวใจของการเป็นนักวิทยาศาสตร์ตัวจริง และเข้าใจว่าหลัก <b>พลังงาน แรง คาน และความดัน</b> ใช้งานจริงในงานช่างอย่างไร
+    </div>
+  </div>
+  <div class="flow"><span></span><button class="btn wood next">เริ่มกันเลย →</button></div>
+</section>
+
+<!-- ============ PANEL 1: SAFETY ============ -->
+<section class="panel" data-panel="1">
+  <div class="stagger">
+    <span class="kicker">ก่อนจับเครื่องมือ</span>
+    <div class="actbar"><div class="badge" style="background:var(--red)">!</div><div><h2>กฎความปลอดภัย</h2><div class="sub">ช่างที่เก่ง คือช่างที่ปลอดภัย</div></div></div>
+    <div class="card">
+      <div class="safe">
+        <div class="s"><span class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="2.5" fill="#fff"/></svg></span><div><b>ใส่แว่นตานิรภัยเสมอ</b><br>ตอนตอกหรือเลื่อย เศษเล็ก ๆ อาจกระเด็นเข้าตา</div></div>
+        <div class="s"><span class="ico"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="9" width="16" height="6" rx="2" stroke="#fff" stroke-width="2"/><path d="M8 9V7M16 9V7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span><div><b>หนีบไม้ให้แน่นด้วยปากกาจับชิ้นงาน</b><br>ห้ามใช้มือจับไม้ที่กำลังตอกหรือเลื่อยเด็ดขาด</div></div>
+        <div class="s"><span class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v6M12 21v-3M5 12H3M21 12h-2" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="3" stroke="#fff" stroke-width="2"/></svg></span><div><b>ครูสาธิตก่อนเสมอ</b><br>ดูวิธีจับและวิธีตอกให้ถูกก่อนลงมือเอง</div></div>
+        <div class="s"><span class="ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="8" cy="9" r="3" stroke="#fff" stroke-width="2"/><circle cx="16" cy="9" r="3" stroke="#fff" stroke-width="2"/><path d="M4 19c0-2 2-3 4-3s4 1 4 3M12 19c0-2 2-3 4-3s4 1 4 3" stroke="#fff" stroke-width="2"/></svg></span><div><b>ทำงานเป็นกลุ่มเล็ก 3–4 คน</b><br>ผลัดกันทำ คนอื่นจดบันทึกและดูความปลอดภัย</div></div>
+      </div>
+    </div>
+
+    <div class="hands">
+      <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>วัสดุ–อุปกรณ์ที่ต้องเตรียม (ต่อกลุ่ม)</div>
+      <ul class="mats">
+        <li>ค้อนหงอนเบา 1 ด้าม</li>
+        <li>ตะปูหลายขนาด (มีทั้งปลายแหลมและปลายทื่อ)</li>
+        <li>แผ่นโฟมหนา หรือฟองน้ำอัด</li>
+        <li>ไม้สน / ไม้อัดเนื้ออ่อน</li>
+        <li>ไม้บรรทัด หรือ ตลับเมตร</li>
+        <li>ปากกาจับชิ้นงาน (clamp)</li>
+        <li>แว่นตานิรภัยให้ครบทุกคน</li>
+        <li>ปากกาเมจิก + ใบบันทึกผล</li>
+        <li>ตาชั่งสปริง (ถ้ามี — วัดแรงได้)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="flow"><button class="btn ghost prev">← ย้อนกลับ</button><button class="btn wood next">ไปสถานีที่ 1 →</button></div>
+</section>
+
+<!-- ============ PANEL 2: ACTIVITY 1 — KINETIC ENERGY ============ -->
+<section class="panel" data-panel="2">
+  <div class="stagger">
+    <div class="actbar"><div class="badge">1</div><div><h2>ยิ่งสูง ยิ่งลึก?</h2><div class="sub">หลักการ: พลังงานจลน์</div></div></div>
+    <div class="qbox"><span class="qm">?</span><div>ถ้าเรา <b>ยกค้อนสูงขึ้น</b> แล้วปล่อยลงตอกตะปู ตะปูจะจมลึกขึ้นหรือไม่ — ลองทำนายก่อน แล้วมาพิสูจน์กัน!</div></div>
+
+    <!-- simulation -->
+    <div class="card g2 sim grid">
+      <div>
+        <div class="label-row"><span>เครื่องจำลองการตอก</span><span id="a1hlab">ความสูง 20 ซม.</span></div>
+        <div class="stage">
+          <svg viewBox="0 0 340 300" id="a1svg" aria-label="ภาพจำลองค้อนตอกตะปูลงโฟม">
+            <!-- height ruler -->
+            <line x1="36" y1="40" x2="36" y2="196" stroke="#9c8456" stroke-width="2"/>
+            <g font-family="Kanit" font-size="11" fill="#7a653c">
+              <line x1="32" y1="196" x2="40" y2="196" stroke="#9c8456" stroke-width="2"/><text x="44" y="200">0</text>
+              <line x1="32" y1="144" x2="40" y2="144" stroke="#9c8456" stroke-width="2"/><text x="44" y="148">10</text>
+              <line x1="32" y1="92" x2="40" y2="92" stroke="#9c8456" stroke-width="2"/><text x="44" y="96">20</text>
+              <line x1="32" y1="40" x2="40" y2="40" stroke="#9c8456" stroke-width="2"/><text x="44" y="44">30</text>
+            </g>
+            <!-- foam -->
+            <rect x="70" y="200" width="210" height="74" rx="8" fill="#E9DCBB" stroke="#241D14" stroke-width="2.5"/>
+            <g fill="#d8c79c"><circle cx="95" cy="222" r="3"/><circle cx="140" cy="240" r="3"/><circle cx="200" cy="218" r="3"/><circle cx="250" cy="248" r="3"/><circle cx="170" cy="262" r="3"/><circle cx="110" cy="255" r="3"/></g>
+            <text x="175" y="290" text-anchor="middle" font-family="Kanit" font-size="12" fill="#7a653c">แผ่นโฟม</text>
+            <!-- nail -->
+            <g id="a1nail">
+              <rect x="170" y="120" width="6" height="84" fill="#8a939b"/>
+              <polygon points="170,204 176,204 173,214" fill="#6b7a82"/>
+              <ellipse cx="173" cy="120" rx="13" ry="5" fill="#46535A"/>
+              <ellipse cx="173" cy="118" rx="13" ry="5" fill="#788893"/>
+            </g>
+            <!-- claw hammer (validated), face down over the nail; outer group is animated -->
+            <g id="a1hammer">
+              <g transform="translate(174,86) scale(0.72) rotate(90)">
+                <path d="M-28,-32 C -50,-34 -68,-20 -74,4 L -60,-8 L -54,8 C -46,-6 -38,-8 -28,-2 Z" fill="#566169" stroke="#241D14" stroke-width="3" stroke-linejoin="round"/>
+                <rect x="-32" y="-34" width="62" height="36" rx="8" fill="#6B7A82" stroke="#241D14" stroke-width="3"/>
+                <rect x="26" y="-38" width="22" height="44" rx="6" fill="#7C8A92" stroke="#241D14" stroke-width="3"/>
+                <rect x="-8" y="-2" width="18" height="12" rx="3" fill="#7C8A92" stroke="#241D14" stroke-width="2"/>
+                <path d="M-6,2 q-4 50 4 92 l16 0 q6 -44 4 -92 z" fill="#C2772E" stroke="#5E3411" stroke-width="3" stroke-linejoin="round"/>
+                <ellipse cx="6" cy="96" rx="10" ry="4" fill="#A85F22" stroke="#5E3411" stroke-width="2.5"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="readout" style="margin-top:12px"><span>ผลการตอก</span><span class="big" id="a1depth">— ซม.</span></div>
+        <p class="tip" id="a1msg">เลือกความสูง แล้วกด “ปล่อยค้อน”</p>
+      </div>
+      <div class="ctrl">
+        <div>
+          <label class="label-row" style="margin-bottom:4px"><span>ยกค้อนสูงเท่าไหร่?</span></label>
+          <input type="range" id="a1slider" min="10" max="30" step="10" value="20">
+          <div class="seg" style="margin-top:2px"><button data-h="10">10 ซม.</button><button data-h="20" class="on">20 ซม.</button><button data-h="30">30 ซม.</button></div>
+        </div>
+        <button class="btn red" id="a1drop"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 4v12m0 0l-5-5m5 5l5-5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>ปล่อยค้อน!</button>
+        <button class="btn ghost" id="a1add" disabled>➕ บันทึกผลลงตาราง</button>
+        <div class="note" style="padding:12px 14px">
+          <div class="hd" style="font-size:.95rem"><span class="ic" style="width:26px;height:26px;flex:0 0 26px"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 12h14" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>เคล็ดลับการทดลองที่ดี</div>
+          เราจะ <b>ปล่อยค้อนให้ตกเอง</b> (ไม่เหวี่ยงแรง) เพื่อให้เหลือตัวแปรเดียวคือ “ความสูง” แบบนี้เราถึงรู้แน่ว่าผลที่เปลี่ยนมาจากความสูงจริง ๆ
+        </div>
+      </div>
+    </div>
+
+    <!-- data table + graph -->
+    <div class="card g2 grid">
+      <div>
+        <h3 style="margin-bottom:8px;color:var(--teal-2)">ตารางบันทึกผล</h3>
+        <p class="tip" style="margin-top:0">ทดลองความสูงละ 3 ครั้ง (ใช้เครื่องจำลอง หรือทำจริงในห้อง) ค่าเฉลี่ยคำนวณให้อัตโนมัติ</p>
+        <table class="tbl" id="a1table">
+          <thead><tr><th>ความสูง (ซม.)</th><th>ครั้งที่ 1</th><th>ครั้งที่ 2</th><th>ครั้งที่ 3</th><th>เฉลี่ย</th></tr></thead>
+          <tbody>
+            <tr data-h="10"><td class="h">10</td><td><input type="number" min="0" step="0.1"></td><td><input type="number" min="0" step="0.1"></td><td><input type="number" min="0" step="0.1"></td><td class="avg" data-avg>—</td></tr>
+            <tr data-h="20"><td class="h">20</td><td><input type="number" min="0" step="0.1"></td><td><input type="number" min="0" step="0.1"></td><td><input type="number" min="0" step="0.1"></td><td class="avg" data-avg>—</td></tr>
+            <tr data-h="30"><td class="h">30</td><td><input type="number" min="0" step="0.1"></td><td><input type="number" min="0" step="0.1"></td><td><input type="number" min="0" step="0.1"></td><td class="avg" data-avg>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3 style="margin-bottom:8px;color:var(--teal-2)">กราฟ ความสูง–ความลึก</h3>
+        <div class="stage"><svg viewBox="0 0 360 280" id="a1graph"></svg></div>
+        <p class="tip">จุดเรียงตัวขึ้นเป็นเส้นตรง = ยิ่งสูง ยิ่งลึก!</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c1 1 1 2 1 3h6c0-1 0-2 1-3a7 7 0 0 0-4-12z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>หลักวิทยาศาสตร์</div>
+      ค้อนที่ <b>ยกสูง</b> มี “พลังงานศักย์” สะสมไว้มาก พอปล่อยตกลงมา พลังงานนี้จะเปลี่ยนเป็น <b>“พลังงานจลน์”</b> (พลังงานของการเคลื่อนที่) — ยิ่งตกเร็ว พลังงานจลน์ยิ่งมาก จึงตอกตะปูได้ลึกกว่า นี่คือเหตุผลที่ช่างยกค้อนสูงเวลาต้องตอกแรง ๆ และทำไม <b>ค้อนหัวหนัก</b> จึงตอกได้ดีกว่าค้อนเบา
+    </div>
+    <div class="hands">
+      <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M3 16l5-5 3 3-5 5a2 2 0 1 1-3-3zM11 8l5-5 5 5-3 3-2-2-3 3z" fill="#fff"/></svg></span>ลงมือทำจริงในห้อง</div>
+      <ol>
+        <li>ปักตะปูให้ตั้งบนแผ่นโฟม ทำเครื่องหมายความสูง 10 / 20 / 30 ซม. ไว้ข้าง ๆ</li>
+        <li>ยกหัวค้อนถึงระดับที่กำหนด แล้ว <b>ปล่อยให้ตกเอง</b> (อย่าเหวี่ยง)</li>
+        <li>วัดความลึกที่ตะปูจม จดลงตาราง ทำซ้ำความสูงละ 3 ครั้ง</li>
+        <li>หาค่าเฉลี่ย แล้วช่วยกันลงจุดในกราฟ</li>
+      </ol>
+    </div>
+  </div>
+  <div class="flow"><button class="btn ghost prev">← ย้อนกลับ</button><button class="btn wood next">ไปสถานีที่ 2 →</button></div>
+</section>
+
+<!-- ============ PANEL 3: ACTIVITY 2 — LEVER (grip) ============ -->
+<section class="panel" data-panel="3">
+  <div class="stagger">
+    <div class="actbar"><div class="badge">2</div><div><h2>จับตรงไหนถึงสบายแรง?</h2><div class="sub">หลักการ: คาน</div></div></div>
+    <div class="qbox"><span class="qm">?</span><div>จับค้อน <b>ใกล้หัว</b> กับจับ <b>ปลายด้าม</b> แบบไหนตอกแรงกว่า โดยที่เราออกแรงเท่ากัน?</div></div>
+
+    <div class="card g2 sim grid">
+      <div>
+        <div class="label-row"><span>จุดที่มือจับด้ามค้อน</span><span id="a2lab">จับกลางด้าม</span></div>
+        <div class="stage">
+          <svg viewBox="0 0 340 260" id="a2svg" aria-label="ภาพจำลองการจับค้อนที่ตำแหน่งต่างกัน">
+            <!-- pivot (wrist) -->
+            <circle cx="64" cy="200" r="9" fill="#241D14"/>
+            <text x="64" y="232" text-anchor="middle" font-family="Kanit" font-size="11" fill="#7a653c">ข้อมือ (จุดหมุน)</text>
+            <!-- arc -->
+            <path id="a2arc" d="" fill="none" stroke="#0F6E74" stroke-width="2.5" stroke-dasharray="5 6" opacity=".7"/>
+            <!-- hammer group rotates about pivot -->
+            <g id="a2ham">
+              <line x1="64" y1="200" x2="250" y2="80" stroke="#C2772E" stroke-width="13" stroke-linecap="round"/>
+              <line x1="64" y1="200" x2="250" y2="80" stroke="#5E3411" stroke-width="2" stroke-dasharray="2 9" opacity=".4"/>
+              <g transform="translate(250,80) scale(0.72) rotate(57)">
+                <path d="M-28,-32 C -50,-34 -68,-20 -74,4 L -60,-8 L -54,8 C -46,-6 -38,-8 -28,-2 Z" fill="#566169" stroke="#241D14" stroke-width="3" stroke-linejoin="round"/>
+                <rect x="-32" y="-34" width="62" height="36" rx="8" fill="#6B7A82" stroke="#241D14" stroke-width="3"/>
+                <rect x="26" y="-38" width="22" height="44" rx="6" fill="#7C8A92" stroke="#241D14" stroke-width="3"/>
+                <rect x="-10" y="-2" width="20" height="14" rx="4" fill="#7C8A92" stroke="#241D14" stroke-width="2"/>
+              </g>
+            </g>
+            <!-- hand marker -->
+            <circle id="a2hand" cx="157" cy="140" r="11" fill="#C53A2B" stroke="#241D14" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="seg" style="margin-top:12px">
+          <button data-g="0">จับใกล้หัว</button>
+          <button data-g="1" class="on">จับกลางด้าม</button>
+          <button data-g="2">จับปลายด้าม</button>
+        </div>
+      </div>
+      <div class="ctrl">
+        <div>
+          <div class="label-row"><span>ความเร็ว & แรงตอกที่หัวค้อน</span><span id="a2pct" style="color:var(--red)">55%</span></div>
+          <div class="meter force"><i id="a2meter" style="width:55%"></i></div>
+        </div>
+        <button class="btn wood" id="a2swing"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 12a9 9 0 1 0 9-9" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M12 3L8 6l4 3" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>ลองเหวี่ยงค้อน!</button>
+        <div class="note" style="padding:14px 16px">
+          <div class="hd" style="font-size:.95rem"><span class="ic" style="width:26px;height:26px;flex:0 0 26px"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="2"/><path d="M12 7v5l3 2" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>สังเกตอะไร?</div>
+          ยิ่งจับ <b>ไกลจากหัวค้อน</b> (ใกล้ปลายด้าม) หัวค้อนยิ่งกวาดเป็นวงกว้างและเร็วขึ้น เมื่อหมุนข้อมือเท่าเดิม → ตอกแรงขึ้น โดยที่เราแทบไม่ต้องออกแรงเพิ่ม
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c1 1 1 2 1 3h6c0-1 0-2 1-3a7 7 0 0 0-4-12z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>หลักวิทยาศาสตร์</div>
+      <b>ด้ามค้อนทำหน้าที่เป็น “คาน”</b> มีจุดหมุนอยู่ที่ข้อมือ ยิ่งจับห่างจุดหมุนมาก หัวค้อนซึ่งอยู่ไกลออกไปจะเคลื่อนที่เป็นวงกว้างและเร็วกว่า เมื่อหมุนมือเท่าเดิม หัวค้อนที่เร็วกว่าก็มีพลังงานจลน์มากกว่า จึงตอกแรงกว่า — นี่คือเหตุผลที่ช่างจับ <b>ปลายด้าม</b> เวลาต้องการแรงตอกเยอะ
+    </div>
+    <div class="hands">
+      <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M3 16l5-5 3 3-5 5a2 2 0 1 1-3-3zM11 8l5-5 5 5-3 3-2-2-3 3z" fill="#fff"/></svg></span>ลงมือทำจริงในห้อง</div>
+      <ol>
+        <li>ตอกตะปูโดยจับค้อน <b>ใกล้หัว</b> ก่อน สังเกตว่าต้องออกแรงแค่ไหน</li>
+        <li>ตอกตะปูอันใหม่ โดยจับที่ <b>ปลายด้าม</b> สังเกตความรู้สึกและแรงตอก</li>
+        <li>ชวนเพื่อนในกลุ่มเล่าว่าแบบไหนตอกง่าย/แรงกว่ากัน เพราะอะไร</li>
+      </ol>
+    </div>
+  </div>
+  <div class="flow"><button class="btn ghost prev">← ย้อนกลับ</button><button class="btn wood next">ไปสถานีที่ 3 →</button></div>
+</section>
+
+<!-- ============ PANEL 4: ACTIVITY 3 — PRESSURE ============ -->
+<section class="panel" data-panel="4">
+  <div class="stagger">
+    <div class="actbar"><div class="badge">3</div><div><h2>แหลม หรือ ทื่อ?</h2><div class="sub">หลักการ: ความดัน</div></div></div>
+    <div class="qbox"><span class="qm">?</span><div>ถ้าเราตอกด้วย <b>แรงเท่ากัน</b> ทำไมตะปูปลายแหลมจมเข้าไม้ได้ แต่ปลายทื่อกลับตอกไม่เข้า?</div></div>
+
+    <div class="card g2 sim grid">
+      <div>
+        <div class="label-row"><span>เครื่องคำนวณความดัน</span><span id="a3tlab">ปลายแหลม</span></div>
+        <div class="stage">
+          <svg viewBox="0 0 340 280" id="a3svg" aria-label="ภาพจำลองความดันของตะปูปลายแหลมและทื่อ">
+            <rect x="60" y="170" width="220" height="92" rx="8" fill="#D9B783" stroke="#241D14" stroke-width="2.5"/>
+            <g stroke="#b9914f" stroke-width="2" opacity=".6"><path d="M70 188 h200"/><path d="M70 210 h200"/><path d="M70 232 h200"/></g>
+            <text x="170" y="280" text-anchor="middle" font-family="Kanit" font-size="12" fill="#7a653c">แผ่นไม้</text>
+            <!-- nail -->
+            <g id="a3nail">
+              <rect x="166" y="80" width="8" height="90" fill="#8a939b"/>
+              <polygon id="a3tip" points="166,170 174,170 170,186" fill="#6b7a82"/>
+              <ellipse cx="170" cy="80" rx="15" ry="5.5" fill="#46535A"/>
+              <ellipse cx="170" cy="78" rx="15" ry="5.5" fill="#788893"/>
+            </g>
+            <!-- force arrow -->
+            <g id="a3force"><path d="M170 30 v34 m0 0 l-7 -8 m7 8 l7 -8" stroke="#C53A2B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><text x="200" y="48" font-family="Kanit" font-size="12" fill="#C53A2B" font-weight="700">แรง 50 N</text></g>
+            <text id="a3verdict" x="170" y="160" text-anchor="middle" font-family="Kanit" font-size="14" font-weight="800" fill="#3F8F4E"></text>
+          </svg>
+        </div>
+        <div class="seg" style="margin-top:12px">
+          <button data-a="1" class="on">แหลม (1 มม²)</button>
+          <button data-a="5">ปานกลาง (5 มม²)</button>
+          <button data-a="20">ทื่อ (20 มม²)</button>
+        </div>
+      </div>
+      <div class="ctrl">
+        <div class="readout"><span>แรงที่ใช้ (เท่ากันทุกครั้ง)</span><span class="big" style="font-size:1.3rem">50 N</span></div>
+        <div class="readout" style="background:var(--teal-2)"><span>พื้นที่ปลายตะปู</span><span class="big" id="a3area" style="font-size:1.3rem">1 มม²</span></div>
+        <div class="readout" style="background:var(--red)"><span>ความดัน = แรง ÷ พื้นที่</span><span class="big" id="a3press">50</span></div>
+        <div style="text-align:center;font-family:Kanit;color:var(--ink-soft)">หน่วย: นิวตันต่อตารางมิลลิเมตร (N/มม²)</div>
+        <div class="note" style="padding:14px 16px">
+          <div class="hd" style="font-size:.95rem"><span class="ic" style="width:26px;height:26px;flex:0 0 26px"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 12h14" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>ลองสังเกต</div>
+          แรงเท่ากันทุกอัน แต่พอ <b>พื้นที่ปลายเล็กลง</b> ตัวเลขความดันพุ่งสูงขึ้นมาก จนเจาะไม้เข้าได้!
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c1 1 1 2 1 3h6c0-1 0-2 1-3a7 7 0 0 0-4-12z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>หลักวิทยาศาสตร์</div>
+      <b>ความดัน = แรง ÷ พื้นที่</b> เมื่อปลายตะปูแหลม พื้นที่สัมผัสเล็กจิ๋ว แรงเท่าเดิมจึงรวมตัวกันเป็นความดันมหาศาล เจาะเนื้อไม้เข้าไปได้ ส่วน <b>หัวตะปู</b> ทำให้แบนกว้างไว้ เพื่อให้ค้อนตีโดนง่ายและกระจายแรง — เป็นหลักเดียวกับมีดที่คมต้องบาง และเข็มที่ปลายเล็ก
+    </div>
+    <div class="hands">
+      <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M3 16l5-5 3 3-5 5a2 2 0 1 1-3-3zM11 8l5-5 5 5-3 3-2-2-3 3z" fill="#fff"/></svg></span>ลงมือทำจริงในห้อง</div>
+      <ol>
+        <li>เตรียมตะปูปลายแหลมปกติ กับตะปูที่ตะไบปลายให้ทื่อ (หรือใช้แท่งไม้กลมเล็กเทียบ)</li>
+        <li>ตอกลงโฟม/ไม้เนื้ออ่อนด้วยแรงพอ ๆ กัน</li>
+        <li>เปรียบเทียบว่าอันไหนจมง่าย และช่วยกันอธิบายว่าทำไม</li>
+      </ol>
+    </div>
+  </div>
+  <div class="flow"><button class="btn ghost prev">← ย้อนกลับ</button><button class="btn wood next">ไปสถานีที่ 4 →</button></div>
+</section>
+
+<!-- ============ PANEL 5: ACTIVITY 4 — MECHANICAL ADVANTAGE ============ -->
+<section class="panel" data-panel="5">
+  <div class="stagger">
+    <div class="actbar"><div class="badge">4</div><div><h2>ถอนตะปูสบายมือ</h2><div class="sub">หลักการ: ได้เปรียบเชิงกล (คาน)</div></div></div>
+    <div class="qbox"><span class="qm">?</span><div>ตะปูตัวเดียวกันที่ตอกแน่นมาก ทำไม <b>มือเปล่าถอนแทบไม่ออก</b> แต่ใช้ <b>หงอนค้อน</b> งัดเบา ๆ ก็หลุดได้?</div></div>
+
+    <div class="card g2 sim grid">
+      <div>
+        <div class="label-row"><span>มือจับด้ามค้อนห่างจุดหมุนเท่าไหร่</span><span id="a4lab">20 ซม.</span></div>
+        <div class="stage">
+          <svg viewBox="0 0 340 250" id="a4svg" aria-label="ภาพจำลองการใช้หงอนค้อนงัดตะปู">
+            <rect x="40" y="180" width="260" height="58" rx="8" fill="#D9B783" stroke="#241D14" stroke-width="2.5"/>
+            <text x="170" y="226" text-anchor="middle" font-family="Kanit" font-size="11" fill="#7a653c">แผ่นไม้</text>
+            <!-- nail being pulled (tall, clearly visible) -->
+            <g id="a4nail"><rect x="165.5" y="151" width="7" height="35" fill="#8a939b"/><rect x="165.5" y="151" width="3" height="35" fill="#a7afb6"/><ellipse cx="169" cy="151" rx="10" ry="4" fill="#788893" stroke="#46535A" stroke-width="1.5"/></g>
+            <!-- claw hammer prying the nail; outer group is animated (rock about fulcrum) -->
+            <g id="a4ham">
+              <g transform="translate(150,116) scale(0.84) rotate(245)">
+                <path d="M-28,-32 C -50,-34 -68,-20 -74,4 L -60,-8 L -54,8 C -46,-6 -38,-8 -28,-2 Z" fill="#566169" stroke="#241D14" stroke-width="3" stroke-linejoin="round"/>
+                <rect x="-32" y="-34" width="62" height="36" rx="8" fill="#6B7A82" stroke="#241D14" stroke-width="3"/>
+                <rect x="26" y="-38" width="22" height="44" rx="6" fill="#7C8A92" stroke="#241D14" stroke-width="3"/>
+                <rect x="-8" y="-2" width="18" height="12" rx="3" fill="#7C8A92" stroke="#241D14" stroke-width="2"/>
+                <path d="M-6,2 q-4 50 4 92 l16 0 q6 -44 4 -92 z" fill="#C2772E" stroke="#5E3411" stroke-width="3" stroke-linejoin="round"/>
+                <ellipse cx="6" cy="96" rx="10" ry="4" fill="#A85F22" stroke="#5E3411" stroke-width="2.5"/>
+              </g>
+            </g>
+            <circle cx="187" cy="180" r="4.5" fill="#241D14"/><text x="214" y="177" text-anchor="middle" font-family="Kanit" font-size="10" fill="#7a653c">จุดหมุน</text>
+            <!-- hand marker -->
+            <circle id="a4hand" cx="196" cy="90" r="11" fill="#C53A2B" stroke="#241D14" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div>
+          <input type="range" id="a4slider" min="6" max="30" step="1" value="20" style="margin-top:14px">
+          <div class="label-row"><span>สั้น (6 ซม.)</span><span>ยาว (30 ซม.)</span></div>
+        </div>
+      </div>
+      <div class="ctrl">
+        <div class="readout" style="background:var(--teal-2)"><span>ตะปูแน่น ต้องใช้แรงถอน</span><span class="big" style="font-size:1.3rem">200 N</span></div>
+        <div class="readout" style="background:var(--red)"><span>แรงที่ "มือเรา" ต้องออก</span><span class="big" id="a4eff">30 N</span></div>
+        <div>
+          <div class="label-row"><span>สบายมือแค่ไหน</span><span id="a4easelab" style="color:var(--green)">สบายมาก</span></div>
+          <div class="meter ease"><i id="a4meter" style="width:80%"></i></div>
+        </div>
+        <button class="btn wood" id="a4pry"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14 4l6 6-9 9-6-6z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>ลองงัด!</button>
+        <div class="note" style="padding:14px 16px">
+          <div class="hd" style="font-size:.95rem"><span class="ic" style="width:26px;height:26px;flex:0 0 26px"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="2"/><path d="M12 7v5l3 2" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>สังเกตอะไร?</div>
+          เลื่อนให้ <b>มือจับยาวขึ้น</b> แรงที่เราต้องออกจะ <b>ลดลงเรื่อย ๆ</b> ทั้งที่ตะปูแน่นเท่าเดิม
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c1 1 1 2 1 3h6c0-1 0-2 1-3a7 7 0 0 0-4-12z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>หลักวิทยาศาสตร์</div>
+      หงอนค้อนคือ <b>“คาน”</b> ที่มีจุดหมุนอยู่ที่หัวค้อน เราออกแรงที่ <b>ปลายด้ามยาว</b> (แขนยาว) เพื่องัดตะปูที่อยู่ <b>ใกล้จุดหมุน</b> (แขนสั้น) ยิ่งด้ามยาว ยิ่งได้ <b>“ได้เปรียบเชิงกล”</b> มาก — ออกแรงนิดเดียวก็งัดของหนักได้ คานช่วยให้เรา <em>แลกระยะทางกับแรง</em> นั่นเอง
+    </div>
+    <div class="hands">
+      <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M3 16l5-5 3 3-5 5a2 2 0 1 1-3-3zM11 8l5-5 5 5-3 3-2-2-3 3z" fill="#fff"/></svg></span>ลงมือทำจริงในห้อง</div>
+      <ol>
+        <li>ตอกตะปูลงไม้เนื้ออ่อนให้โผล่หัวไว้</li>
+        <li>ลองถอนด้วยมือหรือคีมก่อน (จะรู้สึกว่ายากมาก)</li>
+        <li>ใช้หงอนค้อนงัด จับที่ปลายด้าม สังเกตว่าเบาแรงขึ้นทันที</li>
+        <li>ถ้ามีตาชั่งสปริง ลองวัดแรงเปรียบเทียบทั้งสองวิธี</li>
+      </ol>
+    </div>
+  </div>
+  <div class="flow"><button class="btn ghost prev">← ย้อนกลับ</button><button class="btn wood next">ไปสรุปท้ายคาบ →</button></div>
+</section>
+
+<!-- ============ PANEL 6: SUMMARY & QUIZ ============ -->
+<section class="panel" data-panel="6">
+  <div class="stagger">
+    <span class="kicker">ทบทวนท้ายคาบ</span>
+    <div class="actbar"><div class="badge" style="background:var(--teal)">★</div><div><h2>สรุป 4 หลักการของวันนี้</h2><div class="sub">ของจริงในมือ ซ่อนวิทยาศาสตร์ไว้ทั้งนั้น</div></div></div>
+
+    <div class="road">
+      <div class="item"><div class="n">1</div><div><h4>พลังงานจลน์</h4><p>ยกค้อนสูง = พลังงานมาก = ตอกลึก ค้อนหัวหนักก็แรงกว่า</p></div></div>
+      <div class="item"><div class="n">2</div><div><h4>คาน (จับค้อน)</h4><p>จับปลายด้ามไกลจุดหมุน หัวค้อนเร็วกว่า ตอกแรงกว่า</p></div></div>
+      <div class="item"><div class="n">3</div><div><h4>ความดัน</h4><p>ปลายแหลมพื้นที่เล็ก ความดันสูง จึงเจาะไม้ได้</p></div></div>
+      <div class="item"><div class="n">4</div><div><h4>ได้เปรียบเชิงกล</h4><p>หงอนค้อนเป็นคาน ด้ามยาวช่วยให้ออกแรงน้อยแต่งัดได้มาก</p></div></div>
+    </div>
+
+    <hr class="divider">
+    <h3 style="color:var(--teal-2)">คำถามทบทวน — ตอบให้ครบ 4 ข้อ</h3>
+    <div id="quiz"></div>
+    <div class="card" id="scoreCard" style="display:none;text-align:center;background:var(--green-tint);border-color:var(--green)">
+      <h3 style="color:var(--green);font-size:1.4rem" id="scoreText"></h3>
+      <p style="margin:6px 0 0">เก่งมาก! วันนี้เราได้เป็นช่างและนักวิทยาศาสตร์ไปพร้อมกันแล้ว 🔨</p>
+    </div>
+
+    <div class="note">
+      <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>คำถามชวนคิดต่อ (ปิดท้ายเป็นกลุ่ม)</div>
+      “ทำไมช่างถึงเลือกใช้ค้อนหัวหนักและด้ามยาว?” ลองให้แต่ละกลุ่มช่วยกันตอบโดยใช้หลักการทั้ง 4 ข้อที่เรียนวันนี้ — ครั้งหน้าเราจะไปต่อกับ <b>เลื่อยไม้ แรงเสียดทาน และสมบัติของไม้</b> กัน!
+    </div>
+  </div>
+  <div class="flow"><button class="btn ghost prev">← ย้อนกลับ</button><button class="btn wood" data-go="0">กลับหน้าแรก ⌂</button></div>
+</section>
+
+</main>
+
+<footer><div class="wrap">โรงช่างวิทยาศาสตร์ • ครั้งที่ 1 — สื่อการสอนวิทยาศาสตร์ผ่านงานช่างไม้ สำหรับชั้น ป.5</div></footer>
+
+<script>
+(function(){
+  "use strict";
+  /* ---------- navigation ---------- */
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var stBtns = Array.prototype.slice.call(document.querySelectorAll('.st-btn'));
+  function go(i){
+    i = Math.max(0, Math.min(panels.length-1, i));
+    panels.forEach(function(p){ p.classList.toggle('show', +p.dataset.panel===i); });
+    stBtns.forEach(function(b){ b.classList.toggle('active', +b.dataset.go===i); });
+    window.scrollTo({top:0,behavior:'smooth'});
+    current = i;
+  }
+  var current = 0;
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-go]');
+    if(t){ go(+t.dataset.go); return; }
+    if(e.target.closest('.next')){ go(current+1); }
+    if(e.target.closest('.prev')){ go(current-1); }
+  });
+
+  /* ============ Activity 1: kinetic energy ============ */
+  var a1slider=document.getElementById('a1slider'),
+      a1hlab=document.getElementById('a1hlab'),
+      a1drop=document.getElementById('a1drop'),
+      a1add=document.getElementById('a1add'),
+      a1depth=document.getElementById('a1depth'),
+      a1msg=document.getElementById('a1msg'),
+      a1nail=document.getElementById('a1nail'),
+      a1ham=document.getElementById('a1hammer'),
+      a1segBtns=document.querySelectorAll('[data-panel="2"] .seg button');
+  var lastH=20, lastDepth=null, busy=false;
+  a1nail.style.transition='transform .26s ease-out';
+
+  function setH(h){
+    lastH=h; a1slider.value=h; a1hlab.textContent='ความสูง '+h+' ซม.';
+    a1segBtns.forEach(function(b){ b.classList.toggle('on', +b.dataset.h===h); });
+  }
+  a1slider.addEventListener('input', function(){ setH(+a1slider.value); });
+  a1segBtns.forEach(function(b){ b.addEventListener('click', function(){ setH(+b.dataset.h); }); });
+
+  a1drop.addEventListener('click', function(){
+    if(busy) return; busy=true; a1add.disabled=true;
+    var h=lastH;
+    var depth = Math.max(0.3, Math.round((0.15*h + (Math.random()*0.5-0.25))*10)/10);
+    // reset nail to surface without animating
+    a1nail.style.transition='none';
+    a1nail.style.transform='translateY(0)';
+    void a1nail.getBoundingClientRect();
+    a1nail.style.transition='transform .26s ease-out';
+    var raise = h*1.6 + 24, total=920;
+    var anim = a1ham.animate([
+      {transform:'translateY(0)',                 offset:0},
+      {transform:'translateY(-'+raise+'px)',      offset:0.28, easing:'ease-out'},
+      {transform:'translateY(-'+raise+'px)',      offset:0.42},
+      {transform:'translateY(0px)',               offset:0.72, easing:'cubic-bezier(.5,0,.95,1)'},
+      {transform:'translateY(-14px)',             offset:0.84, easing:'ease-out'},
+      {transform:'translateY(0px)',               offset:1}
+    ], {duration:total});
+    setTimeout(function(){
+      a1nail.style.transform='translateY('+(depth*12).toFixed(1)+'px)';
+      a1depth.textContent=depth.toFixed(1)+' ซม.';
+      a1msg.textContent='ความสูง '+h+' ซม. → ตะปูจมลึก '+depth.toFixed(1)+' ซม. (กดบันทึกเพื่อเก็บผล)';
+    }, total*0.72);
+    anim.onfinish=function(){ lastDepth=depth; a1add.disabled=false; busy=false; };
+  });
+
+  a1add.addEventListener('click', function(){
+    if(lastDepth===null) return;
+    var row=document.querySelector('#a1table tr[data-h="'+lastH+'"]');
+    if(!row) return;
+    var inputs=row.querySelectorAll('input');
+    for(var i=0;i<inputs.length;i++){ if(inputs[i].value===''){ inputs[i].value=lastDepth.toFixed(1); break; } }
+    recalc(); a1add.disabled=true;
+    a1msg.textContent='บันทึกแล้ว! ดูค่าเฉลี่ยและกราฟทางขวา';
+  });
+
+  function recalc(){
+    var rows=document.querySelectorAll('#a1table tbody tr');
+    var pts=[];
+    rows.forEach(function(r){
+      var vals=[]; r.querySelectorAll('input').forEach(function(inp){ var v=parseFloat(inp.value); if(!isNaN(v)) vals.push(v); });
+      var cell=r.querySelector('[data-avg]');
+      if(vals.length){ var avg=vals.reduce(function(a,b){return a+b;},0)/vals.length; cell.textContent=avg.toFixed(1); pts.push({h:+r.dataset.h, d:avg}); }
+      else cell.textContent='—';
+    });
+    drawGraph(pts);
+  }
+  document.querySelectorAll('#a1table input').forEach(function(inp){ inp.addEventListener('input', recalc); });
+
+  function drawGraph(pts){
+    var svg=document.getElementById('a1graph');
+    var W=360,H=280, L=46,R=18,T=20,B=44;
+    var x0=L, x1=W-R, y0=H-B, y1=T;
+    var maxH=35, maxD=6;
+    function X(h){ return x0+(h/maxH)*(x1-x0); }
+    function Y(d){ return y0-(d/maxD)*(y0-y1); }
+    var s='';
+    // grid
+    s+='<rect x="'+x0+'" y="'+y1+'" width="'+(x1-x0)+'" height="'+(y0-y1)+'" fill="#fff" stroke="none"/>';
+    for(var gy=0; gy<=maxD; gy++){ var yy=Y(gy); s+='<line x1="'+x0+'" y1="'+yy+'" x2="'+x1+'" y2="'+yy+'" stroke="#eadfc3" stroke-width="1.5"/>'; s+='<text x="'+(x0-7)+'" y="'+(yy+4)+'" text-anchor="end" font-family="Kanit" font-size="10" fill="#7a653c">'+gy+'</text>'; }
+    for(var gx=0; gx<=30; gx+=10){ var xx=X(gx); s+='<line x1="'+xx+'" y1="'+y0+'" x2="'+xx+'" y2="'+y1+'" stroke="#f0e7d2" stroke-width="1.5"/>'; s+='<text x="'+xx+'" y="'+(y0+18)+'" text-anchor="middle" font-family="Kanit" font-size="10" fill="#7a653c">'+gx+'</text>'; }
+    // axes
+    s+='<line x1="'+x0+'" y1="'+y0+'" x2="'+x1+'" y2="'+y0+'" stroke="#241D14" stroke-width="2.5"/>';
+    s+='<line x1="'+x0+'" y1="'+y0+'" x2="'+x0+'" y2="'+y1+'" stroke="#241D14" stroke-width="2.5"/>';
+    s+='<text x="'+((x0+x1)/2)+'" y="'+(H-8)+'" text-anchor="middle" font-family="Kanit" font-size="11" font-weight="700" fill="#5E3411">ความสูงของค้อน (ซม.)</text>';
+    s+='<text transform="translate(13,'+((y0+y1)/2)+') rotate(-90)" text-anchor="middle" font-family="Kanit" font-size="11" font-weight="700" fill="#5E3411">ความลึกที่ตะปูจม (ซม.)</text>';
+    // line + points
+    pts.sort(function(a,b){return a.h-b.h;});
+    if(pts.length>1){
+      var d='M'; pts.forEach(function(p,i){ d+=(i?' L':'')+X(p.h)+' '+Y(p.d); });
+      s+='<path d="'+d+'" fill="none" stroke="#0F6E74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+    }
+    pts.forEach(function(p){ s+='<circle cx="'+X(p.h)+'" cy="'+Y(p.d)+'" r="6" fill="#C53A2B" stroke="#241D14" stroke-width="2"/>'; });
+    if(pts.length===0){ s+='<text x="'+((x0+x1)/2)+'" y="'+((y0+y1)/2)+'" text-anchor="middle" font-family="Sarabun" font-size="12" fill="#b0a080">กรอกผลในตารางเพื่อสร้างกราฟ</text>'; }
+    svg.innerHTML=s;
+  }
+  drawGraph([]);
+
+  /* ============ Activity 2: lever grip ============ */
+  var a2btns=document.querySelectorAll('[data-panel="3"] .seg button'),
+      a2hand=document.getElementById('a2hand'),
+      a2meter=document.getElementById('a2meter'),
+      a2pct=document.getElementById('a2pct'),
+      a2lab=document.getElementById('a2lab'),
+      a2ham=document.getElementById('a2ham'),
+      a2arc=document.getElementById('a2arc');
+  var gripData=[
+    {t:0.30,label:'จับใกล้หัว',hx:218,hy:96},
+    {t:0.55,label:'จับกลางด้าม',hx:157,hy:140},
+    {t:0.95,label:'จับปลายด้าม',hx:80,hy:191}
+  ];
+  // pivot 64,200 ; head 250,80
+  function lerp(a,b,t){return a+(b-a)*t;}
+  function setGrip(idx){
+    var g=gripData[idx];
+    a2btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+    a2hand.setAttribute('cx', lerp(64,250,1-(1-g.t))); // along handle
+    // place hand along the line pivot->head by fraction (1 - distance-from-head)... use g.hx/hy directly
+    a2hand.setAttribute('cx', g.hx); a2hand.setAttribute('cy', g.hy);
+    a2lab.textContent=g.label;
+    var pct=Math.round(g.t*100);
+    a2meter.style.width=pct+'%'; a2pct.textContent=pct+'%';
+    // arc radius from pivot to head is fixed; show arc swept proportional to speed
+    drawArc(g.t);
+  }
+  function drawArc(t){
+    // arc centered at pivot (64,200), radius to head ~ sqrt(186^2+120^2)=221
+    var cx=64, cy=200, r=210;
+    var a1=-33*Math.PI/180; // current head angle approx (up-right)
+    var sweep=(0.5+t*0.9); // bigger sweep when gripping far
+    var a2=a1 - sweep; 
+    var sx=cx+r*Math.cos(a1), sy=cy+r*Math.sin(a1);
+    var ex=cx+r*Math.cos(a2), ey=cy+r*Math.sin(a2);
+    a2arc.setAttribute('d','M'+sx.toFixed(0)+' '+sy.toFixed(0)+' A'+r+' '+r+' 0 0 0 '+ex.toFixed(0)+' '+ey.toFixed(0));
+  }
+  a2btns.forEach(function(b,i){ b.addEventListener('click', function(){ setGrip(i); }); });
+  setGrip(1);
+  // set transform origin for hammer rotation about pivot
+  a2ham.style.transformBox='fill-box';
+  a2ham.style.transformOrigin='4px 155px'; // wrist pivot within bbox
+  document.getElementById('a2swing').addEventListener('click', function(){
+    var idx=[].slice.call(a2btns).findIndex(function(b){return b.classList.contains('on');});
+    var t=gripData[idx].t;
+    var ang=18+t*30; // degrees of swing, more when far grip
+    a2ham.animate(
+      [{transform:'rotate(0deg)'},{transform:'rotate(-'+ang+'deg)'},{transform:'rotate('+(ang*0.4)+'deg)'},{transform:'rotate(0deg)'}],
+      {duration:620, easing:'cubic-bezier(.5,0,.5,1)'}
+    );
+  });
+
+  /* ============ Activity 3: pressure ============ */
+  var a3btns=document.querySelectorAll('[data-panel="4"] .seg button'),
+      a3area=document.getElementById('a3area'),
+      a3press=document.getElementById('a3press'),
+      a3tlab=document.getElementById('a3tlab'),
+      a3verdict=document.getElementById('a3verdict'),
+      a3nail=document.getElementById('a3nail'),
+      a3tip=document.getElementById('a3tip');
+  var FORCE=50;
+  var tipNames={1:'ปลายแหลม',5:'ปลายปานกลาง',20:'ปลายทื่อ'};
+  a3nail.style.transition='transform .4s cubic-bezier(.4,0,.2,1)';
+  function setTip(area){
+    a3btns.forEach(function(b){ b.classList.toggle('on', +b.dataset.a===area); });
+    a3area.textContent=area+' มม²';
+    var p=FORCE/area; a3press.textContent=(p%1===0?p:p.toFixed(1));
+    a3tlab.textContent=tipNames[area];
+    // tip width grows with area
+    var half = area===1?4 : area===5?9 : 16;
+    a3tip.setAttribute('points', (170-half)+',170 '+(170+half)+',170 170,'+(area===1?188:area===5?182:176));
+    // penetrate if pressure high enough
+    if(p>=10){ a3nail.style.transform='translateY(54px)'; a3verdict.textContent='เจาะเข้าไม้ได้!'; a3verdict.setAttribute('fill','#3F8F4E'); a3verdict.setAttribute('y','150'); }
+    else if(p>=5){ a3nail.style.transform='translateY(22px)'; a3verdict.textContent='เข้าได้นิดเดียว'; a3verdict.setAttribute('fill','#E0A93C'); a3verdict.setAttribute('y','150'); }
+    else { a3nail.style.transform='translateY(0)'; a3verdict.textContent='ตอกไม่เข้า!'; a3verdict.setAttribute('fill','#C53A2B'); a3verdict.setAttribute('y','150'); }
+  }
+  a3btns.forEach(function(b){ b.addEventListener('click', function(){ setTip(+b.dataset.a); }); });
+  setTip(1);
+
+  /* ============ Activity 4: mechanical advantage ============ */
+  var a4slider=document.getElementById('a4slider'),
+      a4lab=document.getElementById('a4lab'),
+      a4eff=document.getElementById('a4eff'),
+      a4meter=document.getElementById('a4meter'),
+      a4easelab=document.getElementById('a4easelab'),
+      a4hand=document.getElementById('a4hand'),
+      a4ham=document.getElementById('a4ham');
+  var NAIL_F=200, LOAD_ARM=3;
+  a4ham.style.transformBox='view-box';
+  a4ham.style.transformOrigin='187px 180px';
+  function setArm(arm){
+    a4lab.textContent=arm+' ซม.';
+    var eff=Math.round(NAIL_F*LOAD_ARM/arm);
+    a4eff.textContent=eff+' N';
+    // ease: lower effort = easier. map effort 100->0%, 20->100%
+    var ease=Math.max(0,Math.min(100, Math.round((1-(eff-20)/80)*100)));
+    a4meter.style.width=ease+'%';
+    a4easelab.textContent = ease>70?'สบายมาก' : ease>40?'พอไหว' : 'ฝืดมาก';
+    a4easelab.style.color = ease>70?'#3F8F4E' : ease>40?'#E0A93C' : '#C53A2B';
+    // hand position along handle: head end (near fulcrum) to grip end
+    var f=(arm-6)/(30-6);
+    a4hand.setAttribute('cx', (169+f*47).toFixed(0));
+    a4hand.setAttribute('cy', (105-f*26).toFixed(0));
+  }
+  a4slider.addEventListener('input', function(){ setArm(+a4slider.value); });
+  setArm(20);
+  document.getElementById('a4pry').addEventListener('click', function(){
+    var arm=+a4slider.value;
+    var rot=6+(arm/30)*10;
+    a4ham.animate([{transform:'rotate(0deg)'},{transform:'rotate('+rot+'deg)'},{transform:'rotate(0deg)'}],
+      {duration:560, easing:'cubic-bezier(.4,0,.5,1)'});
+    var lift=(arm/30)*10;
+    var nail=document.getElementById('a4nail');
+    nail.animate([{transform:'translateY(0)'},{transform:'translateY(-'+lift+'px)'},{transform:'translateY(0)'}],
+      {duration:560, easing:'cubic-bezier(.4,0,.5,1)'});
+  });
+
+  /* ============ Quiz ============ */
+  var quizData=[
+    {q:'ยกค้อนสูงขึ้นแล้วปล่อย ตะปูจมลึกขึ้นเพราะอะไร?',
+     opts:['ค้อนมีพลังงานจลน์มากขึ้น','ตะปูเบาลง','ไม้แข็งขึ้น','โฟมนุ่มลง'],a:0},
+    {q:'จับค้อนที่ปลายด้ามแล้วตอกแรงกว่าจับใกล้หัว เพราะด้ามค้อนทำหน้าที่เป็นอะไร?',
+     opts:['ล้อ','คาน','สปริง','แม่เหล็ก'],a:1},
+    {q:'ทำไมปลายตะปูต้องแหลม?',
+     opts:['เพื่อความสวยงาม','เพื่อให้เบา','พื้นที่เล็กทำให้ความดันสูง เจาะไม้ได้','เพื่อกันสนิม'],a:2},
+    {q:'ใช้หงอนค้อนงัดตะปูออกง่ายกว่าใช้มือ เพราะได้อะไร?',
+     opts:['ความร้อน','ได้เปรียบเชิงกลจากคาน','พลังงานแสง','แรงแม่เหล็ก'],a:1}
+  ];
+  var answered=0;
+  var quizEl=document.getElementById('quiz');
+  var letters=['ก','ข','ค','ง'];
+  quizData.forEach(function(item,qi){
+    var card=document.createElement('div'); card.className='card'; card.style.margin='12px 0';
+    var h=document.createElement('h4'); h.style.marginBottom='10px'; h.textContent=(qi+1)+'. '+item.q; card.appendChild(h);
+    var box=document.createElement('div'); box.className='quiz';
+    item.opts.forEach(function(opt,oi){
+      var b=document.createElement('button'); b.className='opt';
+      b.innerHTML='<span class="k">'+letters[oi]+'</span>'+opt;
+      b.addEventListener('click', function(){
+        if(card.dataset.done) return;
+        card.dataset.done='1';
+        var kids=box.querySelectorAll('.opt');
+        kids.forEach(function(k){ k.style.pointerEvents='none'; });
+        if(oi===item.a){ b.classList.add('correct'); fb.textContent='ถูกต้อง! เก่งมาก'; fb.style.color='#3F8F4E'; }
+        else { b.classList.add('wrong'); kids[item.a].classList.add('correct'); fb.textContent='คำตอบที่ถูกคือ "'+letters[item.a]+'. '+item.opts[item.a]+'"'; fb.style.color='#C53A2B'; }
+        fb.classList.add('show'); answered++; checkScore();
+      });
+      box.appendChild(b);
+    });
+    card.appendChild(box);
+    var fb=document.createElement('div'); fb.className='feedback'; card.appendChild(fb);
+    quizEl.appendChild(card);
+  });
+  function checkScore(){
+    if(answered===quizData.length){
+      var correct=document.querySelectorAll('#quiz .opt.correct').length - document.querySelectorAll('#quiz .opt.wrong').length;
+      // count rows where chosen was correct: simpler—count cards whose clicked opt is correct
+      var got=0;
+      document.querySelectorAll('#quiz .card').forEach(function(c){
+        var w=c.querySelector('.opt.wrong'); if(!w) got++;
+      });
+      var sc=document.getElementById('scoreCard');
+      document.getElementById('scoreText').textContent='ได้ '+got+' จาก '+quizData.length+' ข้อ';
+      sc.style.display='block';
+    }
+  }
+})();
+</script>
+</body>
+</html>
