@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>โรงช่างวิทยาศาสตร์ • ครั้งที่ 1 — ค้อน ตะปู พลังวิทยาศาสตร์</title>
+<title>โรงช่างวิทยาศาสตร์ • ค้อน ตะปู พลังวิทยาศาสตร์</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -177,21 +177,6 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:8px;bac
 .tbl input{width:62px;text-align:center;font-family:'Kanit';font-weight:600;font-size:1rem;
   border:2px solid var(--ink);border-radius:8px;padding:6px 2px;background:#fff;color:var(--ink)}
 .tbl input:focus{outline:none;border-color:var(--red);background:#FFF7F4}
-
-/* quiz */
-.quiz{display:flex;flex-direction:column;gap:8px}
-.opt{cursor:pointer;text-align:left;font-family:'Sarabun';font-weight:600;font-size:1rem;
-  background:#fff;border:2.5px solid var(--ink);border-radius:11px;padding:11px 15px;box-shadow:var(--shadow-sm);
-  transition:transform .1s;display:flex;align-items:center;gap:10px}
-.opt:hover{transform:translate(-1px,-1px)}
-.opt .k{width:26px;height:26px;flex:0 0 26px;border-radius:7px;background:var(--paper);border:2px solid var(--ink);
-  display:grid;place-items:center;font-family:'Kanit';font-weight:700;font-size:.85rem}
-.opt.correct{background:var(--green-tint);border-color:var(--green)}
-.opt.correct .k{background:var(--green);color:#fff;border-color:var(--green)}
-.opt.wrong{background:var(--red-tint);border-color:var(--red)}
-.opt.wrong .k{background:var(--red);color:#fff;border-color:var(--red)}
-.feedback{margin-top:8px;font-family:'Kanit';font-weight:600;display:none}
-.feedback.show{display:block}
 
 /* roadmap cards */
 .road{display:grid;gap:14px}
@@ -615,7 +600,7 @@ footer{border-top:3px solid var(--ink);background:var(--wood-3);color:#fff;paddi
   <div class="flow"><button class="btn ghost prev">← ย้อนกลับ</button><button class="btn wood next">ไปสรุปท้ายคาบ →</button></div>
 </section>
 
-<!-- ============ PANEL 6: SUMMARY & QUIZ ============ -->
+<!-- ============ PANEL 6: SUMMARY ============ -->
 <section class="panel" data-panel="6">
   <div class="stagger">
     <span class="kicker">ทบทวนท้ายคาบ</span>
@@ -629,12 +614,6 @@ footer{border-top:3px solid var(--ink);background:var(--wood-3);color:#fff;paddi
     </div>
 
     <hr class="divider">
-    <h3 style="color:var(--teal-2)">คำถามทบทวน — ตอบให้ครบ 4 ข้อ</h3>
-    <div id="quiz"></div>
-    <div class="card" id="scoreCard" style="display:none;text-align:center;background:var(--green-tint);border-color:var(--green)">
-      <h3 style="color:var(--green);font-size:1.4rem" id="scoreText"></h3>
-      <p style="margin:6px 0 0">เก่งมาก! วันนี้เราได้เป็นช่างและนักวิทยาศาสตร์ไปพร้อมกันแล้ว 🔨</p>
-    </div>
 
     <div class="note">
       <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>คำถามชวนคิดต่อ (ปิดท้ายเป็นกลุ่ม)</div>
@@ -883,56 +862,6 @@ footer{border-top:3px solid var(--ink);background:var(--wood-3);color:#fff;paddi
     nail.animate([{transform:'translateY(0)'},{transform:'translateY(-'+lift+'px)'},{transform:'translateY(0)'}],
       {duration:560, easing:'cubic-bezier(.4,0,.5,1)'});
   });
-
-  /* ============ Quiz ============ */
-  var quizData=[
-    {q:'ยกค้อนสูงขึ้นแล้วปล่อย ตะปูจมลึกขึ้นเพราะอะไร?',
-     opts:['ค้อนมีพลังงานจลน์มากขึ้น','ตะปูเบาลง','ไม้แข็งขึ้น','โฟมนุ่มลง'],a:0},
-    {q:'จับค้อนที่ปลายด้ามแล้วตอกแรงกว่าจับใกล้หัว เพราะด้ามค้อนทำหน้าที่เป็นอะไร?',
-     opts:['ล้อ','คาน','สปริง','แม่เหล็ก'],a:1},
-    {q:'ทำไมปลายตะปูต้องแหลม?',
-     opts:['เพื่อความสวยงาม','เพื่อให้เบา','พื้นที่เล็กทำให้ความดันสูง เจาะไม้ได้','เพื่อกันสนิม'],a:2},
-    {q:'ใช้หงอนค้อนงัดตะปูออกง่ายกว่าใช้มือ เพราะได้อะไร?',
-     opts:['ความร้อน','ได้เปรียบเชิงกลจากคาน','พลังงานแสง','แรงแม่เหล็ก'],a:1}
-  ];
-  var answered=0;
-  var quizEl=document.getElementById('quiz');
-  var letters=['ก','ข','ค','ง'];
-  quizData.forEach(function(item,qi){
-    var card=document.createElement('div'); card.className='card'; card.style.margin='12px 0';
-    var h=document.createElement('h4'); h.style.marginBottom='10px'; h.textContent=(qi+1)+'. '+item.q; card.appendChild(h);
-    var box=document.createElement('div'); box.className='quiz';
-    item.opts.forEach(function(opt,oi){
-      var b=document.createElement('button'); b.className='opt';
-      b.innerHTML='<span class="k">'+letters[oi]+'</span>'+opt;
-      b.addEventListener('click', function(){
-        if(card.dataset.done) return;
-        card.dataset.done='1';
-        var kids=box.querySelectorAll('.opt');
-        kids.forEach(function(k){ k.style.pointerEvents='none'; });
-        if(oi===item.a){ b.classList.add('correct'); fb.textContent='ถูกต้อง! เก่งมาก'; fb.style.color='#3F8F4E'; }
-        else { b.classList.add('wrong'); kids[item.a].classList.add('correct'); fb.textContent='คำตอบที่ถูกคือ "'+letters[item.a]+'. '+item.opts[item.a]+'"'; fb.style.color='#C53A2B'; }
-        fb.classList.add('show'); answered++; checkScore();
-      });
-      box.appendChild(b);
-    });
-    card.appendChild(box);
-    var fb=document.createElement('div'); fb.className='feedback'; card.appendChild(fb);
-    quizEl.appendChild(card);
-  });
-  function checkScore(){
-    if(answered===quizData.length){
-      var correct=document.querySelectorAll('#quiz .opt.correct').length - document.querySelectorAll('#quiz .opt.wrong').length;
-      // count rows where chosen was correct: simpler—count cards whose clicked opt is correct
-      var got=0;
-      document.querySelectorAll('#quiz .card').forEach(function(c){
-        var w=c.querySelector('.opt.wrong'); if(!w) got++;
-      });
-      var sc=document.getElementById('scoreCard');
-      document.getElementById('scoreText').textContent='ได้ '+got+' จาก '+quizData.length+' ข้อ';
-      sc.style.display='block';
-    }
-  }
 })();
 </script>
 </body>
